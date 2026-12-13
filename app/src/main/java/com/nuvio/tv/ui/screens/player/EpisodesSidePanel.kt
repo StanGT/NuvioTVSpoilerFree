@@ -973,7 +973,7 @@ private fun EpisodeItem(
                     )
                 }
 
-                episode.overview?.takeIf { it.isNotBlank() }?.let {
+                episode.overview?.takeIf { it.isNotBlank() && !shouldBlur }?.let {
                     FocusScrollingText(
                         text = it,
                         focused = isFocused,

@@ -25,6 +25,7 @@ internal data class ModernHomePresentationInput(
     val showImdbRatings: Boolean,
     val detailImdbRatingsVisibility: com.nuvio.tv.domain.model.DetailImdbRatingsVisibility =
         com.nuvio.tv.domain.model.DetailImdbRatingsVisibility.SHOW_ALL,
+    val hideUnwatchedEpisodeDescriptions: Boolean = false,
     val localeTag: String
 )
 
@@ -56,7 +57,8 @@ internal fun buildModernHomePresentation(
                     cache.continueWatchingAirsDateTemplate == strAirsDate &&
                     cache.continueWatchingUpcomingLabel == strUpcoming &&
                     cache.continueWatchingUseLandscapePosters == input.useLandscapePosters &&
-                    cache.continueWatchingShowImdbRatings == input.showImdbRatings
+                    cache.continueWatchingShowImdbRatings == input.showImdbRatings &&
+                    cache.continueWatchingHideUnwatchedDescriptions == input.hideUnwatchedEpisodeDescriptions
             val continueWatchingRow = if (reuseContinueWatchingRow) {
                 checkNotNull(cache.continueWatchingRow)
             } else {
@@ -72,12 +74,14 @@ internal fun buildModernHomePresentation(
                             detailImdbRatingsVisibility = input.detailImdbRatingsVisibility,
                             airsDateTemplate = strAirsDate,
                             upcomingLabel = strUpcoming,
-                            context = localizedContext
+                            context = localizedContext,
+                            hideUnwatchedEpisodeDescriptions = input.hideUnwatchedEpisodeDescriptions
                         )
                     }.asStable()
                 )
             }
             cache.continueWatchingItems = input.continueWatchingItems
+            cache.continueWatchingHideUnwatchedDescriptions = input.hideUnwatchedEpisodeDescriptions
             cache.continueWatchingTitle = strContinueWatching
             cache.continueWatchingAirsDateTemplate = strAirsDate
             cache.continueWatchingUpcomingLabel = strUpcoming
@@ -98,7 +102,8 @@ internal fun buildModernHomePresentation(
                     cache.upcomingItems == input.upcomingItems &&
                     cache.upcomingTitle == strUpcomingSectionTitle &&
                     cache.upcomingUseLandscapePosters == input.useLandscapePosters &&
-                    cache.upcomingShowImdbRatings == input.showImdbRatings
+                    cache.upcomingShowImdbRatings == input.showImdbRatings &&
+                    cache.upcomingHideUnwatchedDescriptions == input.hideUnwatchedEpisodeDescriptions
             val upcomingRow = if (reuseUpcomingRow) {
                 checkNotNull(cache.upcomingRow)
             } else {
@@ -114,12 +119,14 @@ internal fun buildModernHomePresentation(
                             detailImdbRatingsVisibility = input.detailImdbRatingsVisibility,
                             airsDateTemplate = strAirsDate,
                             upcomingLabel = strUpcoming,
-                            context = localizedContext
+                            context = localizedContext,
+                            hideUnwatchedEpisodeDescriptions = input.hideUnwatchedEpisodeDescriptions
                         )
                     }.asStable()
                 )
             }
             cache.upcomingItems = input.upcomingItems
+            cache.upcomingHideUnwatchedDescriptions = input.hideUnwatchedEpisodeDescriptions
             cache.upcomingTitle = strUpcomingSectionTitle
             cache.upcomingUseLandscapePosters = input.useLandscapePosters
             cache.upcomingShowImdbRatings = input.showImdbRatings

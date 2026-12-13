@@ -150,7 +150,8 @@ internal fun EpisodeOptionsOverlay(
     val ratingFocusRequester = remember { FocusRequester() }
     val ratingPageVisible = showRating && ratingMedia != null && ratingState.isAvailable
     val title = episode.title.localizeEpisodeTitle(context)
-    val description = episode.overview?.trim().orEmpty()
+    // Hidden for unwatched episodes whatever the overlay style, since the text is a spoiler on its own.
+    val description = if (blurUnwatchedEpisodes && !isWatched) "" else episode.overview?.trim().orEmpty()
     val titleStyle = episodeOverlayTitleStyle(title.length)
     val descriptionStyle = episodeOverlayDescriptionStyle(description.length)
     val isNoneStyle = !shouldShowEpisodeOverlayBackdrop(style)

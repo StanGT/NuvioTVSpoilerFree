@@ -221,11 +221,13 @@ class ModernCarouselRowBuildCache {
     var continueWatchingUpcomingLabel: String = ""
     var continueWatchingUseLandscapePosters: Boolean = false
     var continueWatchingShowImdbRatings: Boolean = true
+    var continueWatchingHideUnwatchedDescriptions: Boolean = false
     var continueWatchingRow: HeroCarouselRow? = null
     var upcomingItems: List<ContinueWatchingItem> = emptyList()
     var upcomingTitle: String = ""
     var upcomingUseLandscapePosters: Boolean = false
     var upcomingShowImdbRatings: Boolean = true
+    var upcomingHideUnwatchedDescriptions: Boolean = false
     var upcomingRow: HeroCarouselRow? = null
     internal val catalogRows = java.util.concurrent.ConcurrentHashMap<String, ModernCatalogRowBuildCacheEntry>()
     internal val collectionRows = java.util.concurrent.ConcurrentHashMap<String, ModernCollectionRowBuildCacheEntry>()
@@ -343,7 +345,9 @@ internal fun buildContinueWatchingItem(
         com.nuvio.tv.domain.model.DetailImdbRatingsVisibility.SHOW_ALL,
     airsDateTemplate: String,
     upcomingLabel: String,
-    context: android.content.Context
+    context: android.content.Context,
+    // Spoiler guard: drops the episode synopsis for episodes the user has not finished.
+    hideUnwatchedEpisodeDescriptions: Boolean = false
 ): ModernCarouselItem {
     val secondaryHighlightText = when (item) {
         is ContinueWatchingItem.InProgress -> {
@@ -395,7 +399,9 @@ internal fun buildContinueWatchingItem(
             HeroPreview(
                 title = item.progress.name,
                 logo = item.progress.logo,
-                description = item.episodeDescription ?: item.progress.episodeTitle?.localizeEpisodeTitle(context),
+                description = item.episodeDescription
+                    ?.takeUnless { hideUnwatchedEpisodeDescriptions && isSeries && !item.progress.isCompleted() }
+                    ?: item.progress.episodeTitle?.localizeEpisodeTitle(context),
                 contentTypeText = episodeLabel,
                 isSeries = isSeries,
                 yearText = extractYearOrRange(item.releaseInfo),
@@ -425,7 +431,8 @@ internal fun buildContinueWatchingItem(
             HeroPreview(
                 title = item.info.name,
                 logo = item.info.logo,
-                description = item.info.episodeDescription
+                // A next-up episode is unwatched by definition.
+                description = item.info.episodeDescription?.takeUnless { hideUnwatchedEpisodeDescriptions }
                     ?: item.info.episodeTitle?.localizeEpisodeTitle(context)
                     ?: item.info.airDateLabel?.let { airsDateTemplate.format(it) },
                 contentTypeText = episodeLabel,

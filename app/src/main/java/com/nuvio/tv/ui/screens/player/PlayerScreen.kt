@@ -198,6 +198,18 @@ private fun PlayerUiState.returnFocusSeasonEpisode(completed: Boolean): Pair<Int
     }
 }
 
+// Spoiler guard for the pause overlay: while the blur-unwatched setting is on, an episode's synopsis
+// stays hidden until that episode is watched. Movies have no season/episode and are never affected.
+internal fun hideCurrentEpisodeDescription(state: PlayerUiState): Boolean {
+    if (!state.blurUnwatchedEpisodes) return false
+    val season = state.currentSeason ?: return false
+    val episode = state.currentEpisode ?: return false
+    val key = season to episode
+    val watched = state.episodeWatchProgressMap[key]?.isCompleted() == true ||
+        state.watchedEpisodeKeys.contains(key)
+    return !watched
+}
+
 internal fun playerBackTreatsSkipAsAutoPlay(
     streamAutoPlayMode: StreamAutoPlayMode,
     preferBingeGroupForNextEpisode: Boolean
@@ -1417,7 +1429,7 @@ fun PlayerScreen(
             episode = uiState.currentEpisode,
             year = uiState.releaseYear,
             type = uiState.contentType,
-            description = uiState.description,
+            description = uiState.description.takeUnless { hideCurrentEpisodeDescription(uiState) },
             cast = uiState.castMembers,
             showClock = !uiState.isLive,
             modifier = Modifier
