@@ -198,10 +198,10 @@ private fun PlayerUiState.returnFocusSeasonEpisode(completed: Boolean): Pair<Int
     }
 }
 
-// Spoiler guard for the pause overlay: while the blur-unwatched setting is on, an episode's synopsis
-// stays hidden until that episode is watched. Movies have no season/episode and are never affected.
+// Spoiler guard for the pause overlay: while the hide-unwatched-descriptions setting is on, an episode's
+// synopsis stays hidden until that episode is watched. Movies have no season/episode and are never affected.
 internal fun hideCurrentEpisodeDescription(state: PlayerUiState): Boolean {
-    if (!state.blurUnwatchedEpisodes) return false
+    if (!state.hideUnwatchedEpisodeDescriptions) return false
     val season = state.currentSeason ?: return false
     val episode = state.currentEpisode ?: return false
     val key = season to episode

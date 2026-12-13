@@ -277,6 +277,11 @@ internal fun PlayerRuntimeController.observeBlurUnwatchedEpisodes() {
             _uiState.update { it.copy(blurUnwatchedEpisodes = enabled) }
         }
     }
+    scope.launch {
+        layoutPreferenceDataStore.hideUnwatchedEpisodeDescriptions.collectLatest { enabled ->
+            _uiState.update { it.copy(hideUnwatchedEpisodeDescriptions = enabled) }
+        }
+    }
 }
 
 internal fun PlayerRuntimeController.observeEpisodeOptionsOverlayStyle() {

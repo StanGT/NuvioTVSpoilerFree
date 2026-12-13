@@ -961,6 +961,7 @@ fun MetaDetailsScreen(
                     rewatchEpisodes = uiState.rewatchEpisodes,
                     episodeWatchedPendingKeys = uiState.episodeWatchedPendingKeys,
                     blurUnwatchedEpisodes = uiState.blurUnwatchedEpisodes,
+                    hideUnwatchedDescriptions = uiState.hideUnwatchedEpisodeDescriptions,
                     seasonPostersEnabled = uiState.seasonPostersEnabled,
                     randomEpisodeEnabled = uiState.randomEpisodeEnabled,
                     episodeShuffle = uiState.episodeShuffle,
@@ -1315,6 +1316,7 @@ private fun MetaDetailsContent(
     rewatchEpisodes: Set<Pair<Int, Int>> = emptySet(),
     episodeWatchedPendingKeys: Set<String>,
     blurUnwatchedEpisodes: Boolean,
+    hideUnwatchedDescriptions: Boolean,
     seasonPostersEnabled: Boolean,
     randomEpisodeEnabled: Boolean,
     episodeShuffle: com.nuvio.tv.domain.model.EpisodeShuffleSettings,
@@ -2892,6 +2894,7 @@ private fun MetaDetailsContent(
                                 rewatchedEpisodes = rewatchEpisodes,
                                 episodeWatchedPendingKeys = episodeWatchedPendingKeys,
                                 blurUnwatchedEpisodes = blurUnwatchedEpisodes,
+                                hideUnwatchedDescriptions = hideUnwatchedDescriptions,
                                 episodeOptionsOverlayStyle = episodeOptionsOverlayStyle,
                                 posterCardCornerRadiusDp = posterCardCornerRadiusDp,
                                 onEpisodeClick = episodeClick,
@@ -3436,6 +3439,7 @@ private fun MetaDetailsContent(
                 watchedEpisodes = watchedEpisodes,
                 episodeProgress = episodeProgressMap,
                 blurUnwatchedEpisodes = blurUnwatchedEpisodes,
+                hideUnwatchedDescriptions = hideUnwatchedDescriptions,
                 showManualPlayOption = showManualPlayOption,
                 onDismiss = {
                     showRandomEpisodeOverlay = false

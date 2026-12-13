@@ -706,6 +706,13 @@ class HomeViewModel @Inject constructor(
                 }
         }
         viewModelScope.launch {
+            layoutPreferenceDataStore.hideUnwatchedEpisodeDescriptions
+                .distinctUntilChanged()
+                .collect { enabled ->
+                    _uiState.update { it.copy(hideUnwatchedEpisodeDescriptions = enabled) }
+                }
+        }
+        viewModelScope.launch {
             layoutPreferenceDataStore.useEpisodeThumbnailsInCw
                 .distinctUntilChanged()
                 .collect { enabled ->

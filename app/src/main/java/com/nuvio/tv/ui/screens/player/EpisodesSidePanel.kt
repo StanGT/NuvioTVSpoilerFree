@@ -632,6 +632,7 @@ private fun EpisodesListView(
                             isCurrent = isCurrent,
                             isWatched = isEpisodeWatched(episode),
                             blurUnwatched = uiState.blurUnwatchedEpisodes,
+                            hideUnwatchedDescription = uiState.hideUnwatchedEpisodeDescriptions,
                             focusRequester = episodesFocusRequester,
                             requestInitialFocus = requestInitialFocus,
                             availableSeasons = sortedSeasons,
@@ -654,6 +655,7 @@ private fun EpisodesListView(
             episode = episode,
             isWatched = isEpisodeWatched(episode),
             blurUnwatchedEpisodes = uiState.blurUnwatchedEpisodes,
+            hideUnwatchedDescriptions = uiState.hideUnwatchedEpisodeDescriptions,
             style = uiState.episodeOptionsOverlayStyle,
             isPending = false,
             showWatchedActions = false,
@@ -781,6 +783,7 @@ private fun EpisodeItem(
     isCurrent: Boolean,
     isWatched: Boolean = false,
     blurUnwatched: Boolean = false,
+    hideUnwatchedDescription: Boolean = false,
     focusRequester: FocusRequester,
     requestInitialFocus: Boolean,
     availableSeasons: List<Int> = emptyList(),
@@ -973,7 +976,7 @@ private fun EpisodeItem(
                     )
                 }
 
-                episode.overview?.takeIf { it.isNotBlank() && !shouldBlur }?.let {
+                episode.overview?.takeIf { it.isNotBlank() && !(hideUnwatchedDescription && !isWatched) }?.let {
                     FocusScrollingText(
                         text = it,
                         focused = isFocused,

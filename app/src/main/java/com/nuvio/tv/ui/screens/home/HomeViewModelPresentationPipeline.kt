@@ -363,7 +363,7 @@ internal fun HomeViewModel.observeModernHomePresentationPipeline() {
                             showFullReleaseDate = state.showFullReleaseDate,
                             showImdbRatings = state.homeImdbRatingsVisibility.showRatings,
                             detailImdbRatingsVisibility = state.detailImdbRatingsVisibility,
-                            hideUnwatchedEpisodeDescriptions = state.blurUnwatchedEpisodes,
+                            hideUnwatchedEpisodeDescriptions = state.hideUnwatchedEpisodeDescriptions,
                             localeTag = localeTag
                         )
                     }

@@ -719,6 +719,19 @@ class MetaDetailsViewModel @Inject constructor(
                 }
                 }
         }
+        viewModelScope.launch {
+            layoutPreferenceDataStore.hideUnwatchedEpisodeDescriptions
+                .distinctUntilChanged()
+                .collectLatest { enabled ->
+                    _uiState.update { state ->
+                        if (state.hideUnwatchedEpisodeDescriptions == enabled) {
+                            state
+                        } else {
+                            state.copy(hideUnwatchedEpisodeDescriptions = enabled)
+                        }
+                    }
+                }
+        }
     }
 
     private fun observeSeasonPostersEnabled() {
